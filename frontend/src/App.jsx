@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import { LayoutDashboard, Users, Settings, LogOut, Sun, Moon, Activity } from 'lucide-react';
+import { LayoutDashboard, Users, CloudSun, Settings, LogOut, Sun, Moon, Activity } from 'lucide-react';
 import Home from './pages/Home/Home';
 import Usuarios from './pages/Usuarios/Usuarios';
+import Previsoes from './pages/Previsoes/Previsoes';
 import Login from './pages/Login/Login';
 import RotaProtegida from './components/RotaProtegida/RotaProtegida';
 
@@ -38,6 +39,10 @@ function App() {
           <Users size={20} />
           Usuários
         </Link>
+        <Link to="/previsoes" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <CloudSun size={20} />
+          Previsão do Tempo
+        </Link>
         <a href="/configuracoes" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Settings size={20} />
           Configurações
@@ -70,6 +75,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/usuarios" element={<Usuarios />} />
+            <Route path="/previsoes" element={<Previsoes />} />
           </Routes>
         </main>
       </div>
