@@ -1,16 +1,30 @@
 import axios from 'axios';
+import config from '../config/app';
+import { limparSessao, obterToken } from '../utils/sessao';
 
 const api = axios.create({
-    baseURL: 'http://localhost:3000',
-    timeout: 10000,
+    baseURL: config.apiUrl,
+    timeout: config.timeouts.padraoMs,
 });
 
-api.interceptors.request.use((config) => {
-    const token = localStorage.getItem('token');
+api.interceptors.request.use((requisicao) => {
+    const token = obterToken();
     if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+        requisicao.headers.Authorization = `Bearer ${token}`;
     }
-    return config;
+    return requisicao;
 });
+
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const ehLogin = error.config?.url?.startsWith('/login');
+        if (error.response?.status === 401 && !ehLogin) {
+            limparSessao();
+            window.location.href = '/login';
+        }
+        return Promise.reject(error);
+    }
+);
 
 export default api;

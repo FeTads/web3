@@ -1,14 +1,22 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import { LayoutDashboard, Users, CloudSun, Settings, LogOut, Sun, Moon, Activity } from 'lucide-react';
+import { LayoutDashboard, Users, CloudSun, UserCircle, LogOut, Sun, Moon, Activity } from 'lucide-react';
 import Home from './pages/Home/Home';
 import Usuarios from './pages/Usuarios/Usuarios';
 import Previsoes from './pages/Previsoes/Previsoes';
+import Perfil from './pages/Perfil/Perfil';
+import Pessoa from './pages/Pessoa/Pessoa';
+import UsuarioEditar from './pages/UsuarioEditar/UsuarioEditar';
 import Login from './pages/Login/Login';
 import RotaProtegida from './components/RotaProtegida/RotaProtegida';
+import RotaAdmin from './components/RotaAdmin/RotaAdmin';
+import Avatar from './components/Avatar/Avatar';
+import { useAuth } from './contexts/AuthContext';
+import { ROTULOS_PAPEIS } from './config/papeis';
 
 function App() {
   const [theme, setTheme] = useState('light');
+  const { usuario, ehAdmin, sair } = useAuth();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -16,10 +24,6 @@ function App() {
 
   const toggleTheme = () => {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  const sair = () => {
-    localStorage.removeItem('token');
   };
 
   const layout = (
@@ -33,20 +37,22 @@ function App() {
         </div>
         <Link to="/" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <LayoutDashboard size={20} />
-          Dashboard
+          Timeline
         </Link>
-        <Link to="/usuarios" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Users size={20} />
-          Usuários
-        </Link>
+        {ehAdmin && (
+          <Link to="/usuarios" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Users size={20} />
+            Usuários
+          </Link>
+        )}
         <Link to="/previsoes" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <CloudSun size={20} />
           Previsão do Tempo
         </Link>
-        <a href="/configuracoes" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Settings size={20} />
-          Configurações
-        </a>
+        <Link to="/perfil" className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <UserCircle size={20} />
+          Meu Perfil
+        </Link>
         <Link to="/login" onClick={sair} className="sidebar-link" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: 'auto', marginBottom: '1rem' }}>
           <LogOut size={20} />
           Sair
@@ -67,15 +73,23 @@ function App() {
                 <><Sun size={18} /></>
               )}
             </button>
-            <div className="user-profile">Administrador</div>
+            <Link to="/perfil" className="user-profile">
+              <Avatar nome={usuario?.nome} foto={usuario?.foto} tamanho={28} />
+              {usuario?.nome}
+              {usuario?.papel && <span className="papel-badge">{ROTULOS_PAPEIS[usuario.papel]}</span>}
+            </Link>
           </div>
         </nav>
 
         <main className="page-content">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/usuarios" element={<Usuarios />} />
+            <Route path="/usuarios" element={<RotaAdmin><Usuarios /></RotaAdmin>} />
+            <Route path="/usuarios/novo" element={<RotaAdmin><UsuarioEditar /></RotaAdmin>} />
+            <Route path="/usuarios/:id/editar" element={<RotaAdmin><UsuarioEditar /></RotaAdmin>} />
+            <Route path="/pessoas/:id" element={<Pessoa />} />
             <Route path="/previsoes" element={<Previsoes />} />
+            <Route path="/perfil" element={<Perfil />} />
           </Routes>
         </main>
       </div>

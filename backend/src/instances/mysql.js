@@ -1,16 +1,16 @@
 const { Sequelize } = require('sequelize');
-require('dotenv').config();
+const { banco } = require('../config/app');
 
 const sequelize = new Sequelize(
-    process.env.DB_NAME,
-    process.env.DB_USER,
-    process.env.DB_PASSWORD,
+    banco.nome,
+    banco.usuario,
+    banco.senha,
     {
-        host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
-        dialect: 'mysql',
+        host: banco.host,
+        port: banco.porta,
+        dialect: banco.dialeto,
         logging: false
     }
-); 
+);
 
 module.exports = { sequelize }

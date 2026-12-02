@@ -1,0 +1,281 @@
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.feed-mensagem {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 2rem 0;
+}
+
+.feed-mais {
+  align-self: center;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.composer-topo {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--bg-content);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.composer textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.composer-preview {
+  position: relative;
+  align-self: flex-start;
+  margin-left: 54px;
+}
+
+.composer-preview img {
+  max-height: 180px;
+  max-width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.composer-preview button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  border: none;
+  border-radius: 50%;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+
+.composer-rodape {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.composer-rodape .btn-primary {
+  margin-left: auto;
+}
+
+.publicacao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.publicacao-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.publicacao-autor {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.publicacao-autor > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.publicacao-texto {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.publicacao-imagem {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.publicacao-acoes {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.acao:hover,
+.acao-aberta {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.acao-ativa {
+  color: #e0245e;
+}
+
+.icone-acao {
+  display: flex;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icone-acao:hover {
+  color: #f44336;
+  background: rgba(244, 67, 54, 0.1);
+}
+
+.previsao-anexo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--hover-bg);
+}
+
+.previsao-anexo-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.previsao-anexo-local {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.previsao-anexo-temp {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.previsao-anexo-detalhes {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.previsao-anexo-detalhes span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.comentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comentario {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.comentario-balao {
+  flex: 1;
+  min-width: 0;
+  background: var(--hover-bg);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.comentario-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.comentario-topo .icone-acao {
+  margin-left: auto;
+  padding: 2px;
+}
+
+.comentario-balao p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comentario-form {
+  display: flex;
+  gap: 8px;
+}
+
+.comentario-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-content);
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.comentario-form input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.comentario-form .btn-primary {
+  border-radius: 999px;
+  padding: 8px 12px;
+}

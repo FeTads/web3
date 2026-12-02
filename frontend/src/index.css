@@ -153,10 +153,14 @@ body {
 }
 
 .user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
   font-size: 0.9rem;
   color: var(--text-secondary);
   background: var(--hover-bg);
-  padding: 6px 12px;
+  padding: 4px 12px 4px 4px;
   border-radius: 20px;
   font-weight: 500;
 }
@@ -188,6 +192,7 @@ body {
 /* === BOTÕES REUTILIZÁVEIS === */
 .btn-primary,
 .btn-secondary {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -321,4 +326,179 @@ body {
   .page-content {
     padding: 1rem;
   }
+}
+.papel-badge {
+  background: var(--badge-bg);
+  color: var(--primary-color);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.form-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.form-field input,
+.form-field select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-content);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-erro {
+  color: #f44336;
+  font-size: 0.9rem;
+  background: rgba(244, 67, 54, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.form-dica {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.form-field textarea {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-content);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-field input:disabled,
+.form-field select:disabled {
+  opacity: 0.6;
+}
+
+.form-linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.form-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-secao h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-sucesso {
+  color: #4caf50;
+  font-size: 0.9rem;
+  background: rgba(76, 175, 80, 0.12);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.card h2 svg {
+  color: var(--primary-color);
+}
+
+.alternador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.alternador input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color);
+}
+
+.link-nome {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-nome:hover {
+  text-decoration: underline;
+}
+
+.texto-secundario {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.badge-inativo {
+  background: rgba(244, 67, 54, 0.12);
+  color: #f44336;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.acoes-linha {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }

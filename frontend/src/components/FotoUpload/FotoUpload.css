@@ -1,0 +1,12 @@
+.foto-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.foto-upload-acoes {
+  display: flex;
+  gap: 8px;
+}

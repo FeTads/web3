@@ -5,6 +5,7 @@ const { autenticar } = require('../middlewares/authMiddleware');
 
 router.get('/', autenticar, previsaoController.buscarPrevisoes);
 router.post('/', autenticar, previsaoController.criarPrevisao);
+router.post('/localizacao', autenticar, previsaoController.criarPrevisaoPorLocalizacao);
 router.delete('/:id', autenticar, previsaoController.deletarPrevisao);
 
 module.exports = router;

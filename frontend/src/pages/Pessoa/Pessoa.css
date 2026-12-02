@@ -1,0 +1,57 @@
+.page-container.pessoa {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pessoa-cabecalho {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.pessoa-info {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pessoa-nome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pessoa-nome h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.pessoa-bio {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pessoa-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.pessoa-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pessoa-editar {
+  align-self: flex-start;
+}

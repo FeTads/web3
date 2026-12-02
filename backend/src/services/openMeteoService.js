@@ -1,6 +1,8 @@
+const { apis } = require('../config/app');
+
 const buscarCidade = async (nome) => {
     const params = new URLSearchParams({ name: nome, count: 1, language: 'pt', format: 'json' });
-    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+    const response = await fetch(`${apis.openMeteoGeocodingUrl}?${params}`);
     if (!response.ok) {
         throw new Error('ERRO_OPEN_METEO');
     }
@@ -27,7 +29,7 @@ const buscarClima = async (latitude, longitude) => {
         timezone: 'auto',
         forecast_days: 1
     });
-    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+    const response = await fetch(`${apis.openMeteoForecastUrl}?${params}`);
     if (!response.ok) {
         throw new Error('ERRO_OPEN_METEO');
     }

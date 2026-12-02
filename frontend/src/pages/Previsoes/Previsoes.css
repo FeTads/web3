@@ -110,3 +110,22 @@
   margin: 2rem 0;
   font-size: 1.2rem;
 }
+
+.previsoes-grafico {
+  margin-bottom: 16px;
+}
+
+.previsao-compartilhar {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  display: flex;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.previsao-compartilhar:hover {
+  background: var(--badge-bg);
+}

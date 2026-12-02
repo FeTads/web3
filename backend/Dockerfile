@@ -7,6 +7,5 @@ RUN npm ci
 
 COPY . .
 
-EXPOSE 3000
 
 CMD ["sh", "-c", "npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all && node src/server.js"]

@@ -1,11 +1,12 @@
-require('dotenv').config();
+const { banco } = require('./app');
 
 module.exports = {
     development: {
-        username: process.env.DB_USER,
-        password: process.env.DB_PASSWORD,
-        database: process.env.DB_NAME,
-        host: process.env.DB_HOST,
-        dialect: 'mysql'
+        username: banco.usuario,
+        password: banco.senha,
+        database: banco.nome,
+        host: banco.host,
+        port: banco.porta,
+        dialect: banco.dialeto
     }
 };

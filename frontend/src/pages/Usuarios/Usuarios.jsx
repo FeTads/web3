@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Search, X, Pencil, Trash2 } from 'lucide-react';
-import { getUsuarios, getUsuario, createUsuario, updateUsuario, deleteUsuario } from '../../services/usuarioService';
-import UsuarioFormModal from '../../components/UsuarioFormModal/UsuarioFormModal';
+import { getUsuarios, getUsuario, deleteUsuario } from '../../services/usuarioService';
+import Avatar from '../../components/Avatar/Avatar';
+import { useAuth } from '../../contexts/AuthContext';
+import { ROTULOS_PAPEIS } from '../../config/papeis';
 
 function Usuarios() {
+    const { usuario: usuarioLogado } = useAuth();
+    const navigate = useNavigate();
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -11,8 +16,6 @@ function Usuarios() {
     const [idBusca, setIdBusca] = useState('');
     const [buscaAtiva, setBuscaAtiva] = useState(false);
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [usuarioEmEdicao, setUsuarioEmEdicao] = useState(null);
 
     const fetchUsuarios = async () => {
         setLoading(true);
@@ -56,38 +59,6 @@ function Usuarios() {
         fetchUsuarios();
     };
 
-    const handleNovoUsuario = () => {
-        setUsuarioEmEdicao(null);
-        setIsModalOpen(true);
-    };
-
-    const handleEdit = (user) => {
-        setUsuarioEmEdicao(user);
-        setIsModalOpen(true);
-    };
-
-    const handleCloseModal = () => {
-        setIsModalOpen(false);
-        setUsuarioEmEdicao(null);
-    };
-
-    const handleSalvar = async (dadosForm) => {
-        if (usuarioEmEdicao) {
-            await updateUsuario(usuarioEmEdicao.id, dadosForm);
-        } else {
-            await createUsuario(dadosForm);
-        }
-
-        setIsModalOpen(false);
-        setUsuarioEmEdicao(null);
-
-        if (buscaAtiva) {
-            await handleBuscarPorId();
-        } else {
-            await fetchUsuarios();
-        }
-    };
-
     const handleDelete = async (id) => {
         const confirmDelete = window.confirm('Tem certeza que deseja excluir este usuário?');
         if (!confirmDelete) return;
@@ -105,7 +76,7 @@ function Usuarios() {
         <div className="page-container">
             <div className="page-header-row">
                 <h1>Lista de Usuários</h1>
-                <button className="btn-primary" onClick={handleNovoUsuario}>
+                <button className="btn-primary" onClick={() => navigate('/usuarios/novo')}>
                     <Plus size={18} /> Novo Usuário
                 </button>
             </div>
@@ -141,34 +112,35 @@ function Usuarios() {
                 <ul style={styles.userList}>
                     {users.map(user => (
                         <li key={user.id} style={styles.userCard}>
-                            <div style={styles.userInfo}>
-                                <span style={styles.userName}>{user.nome}</span>
-                                <span style={styles.userEmail}>{user.email}</span>
+                            <div style={styles.userIdentity}>
+                                <Avatar nome={user.nome} foto={user.foto} tamanho={44} />
+                                <div style={styles.userInfo}>
+                                    <Link to={`/pessoas/${user.id}`} className="link-nome">{user.nome}</Link>
+                                    <span style={styles.userEmail}>{user.email}</span>
+                                    {user.cidade && <span style={styles.userEmail}>{user.cidade}{user.uf ? ` / ${user.uf}` : ''}</span>}
+                                </div>
                             </div>
 
-                            <div style={styles.statusBadge}>
-                                ID #{user.id}
+                            <div style={styles.badges}>
+                                {!user.ativo && <div className="badge-inativo">Bloqueado</div>}
+                                <div style={styles.statusBadge}>{ROTULOS_PAPEIS[user.papel]}</div>
+                                <div style={styles.statusBadge}>ID #{user.id}</div>
                             </div>
                             <div style={styles.userActions}>
-                                <button style={styles.editButton} onClick={() => handleEdit(user)}>
+                                <button style={styles.editButton} onClick={() => navigate(`/usuarios/${user.id}/editar`)}>
                                     <Pencil size={14} /> Editar
                                 </button>
-                                <button style={styles.deleteButton} onClick={() => handleDelete(user.id)}>
-                                    <Trash2 size={14} /> Excluir
-                                </button>
+                                {user.id !== usuarioLogado?.id && (
+                                    <button style={styles.deleteButton} onClick={() => handleDelete(user.id)}>
+                                        <Trash2 size={14} /> Excluir
+                                    </button>
+                                )}
                             </div>
                         </li>
                     ))}
                 </ul>
             )}
 
-            {isModalOpen && (
-                <UsuarioFormModal
-                    usuario={usuarioEmEdicao}
-                    onClose={handleCloseModal}
-                    onSave={handleSalvar}
-                />
-            )}
         </div>
     );
 }
@@ -192,6 +164,11 @@ const styles = {
         alignItems: 'center',
         transition: 'all 0.3s ease',
     },
+    userIdentity: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '12px',
+    },
     userInfo: {
         display: 'flex',
         flexDirection: 'column',
@@ -205,6 +182,12 @@ const styles = {
     userEmail: {
         fontSize: '0.9rem',
         color: 'var(--text-secondary)',
+    },
+    badges: {
+        display: 'flex',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '6px',
     },
     statusBadge: {
         background: 'var(--badge-bg)',

@@ -1,38 +1,65 @@
 import { useState, useEffect } from 'react';
-import { Search, Trash2, MapPin, Droplets, Wind, Umbrella, Sun, CloudSun, Cloud, CloudFog, CloudDrizzle, CloudRain, CloudSnow, CloudLightning } from 'lucide-react';
-import { getPrevisoes, createPrevisao, deletePrevisao } from '../../services/previsaoService';
+import { Search, Trash2, MapPin, Droplets, Wind, Umbrella, Share2, LocateFixed } from 'lucide-react';
+import Modal from '../../components/Modal/Modal';
+import GraficoTemperaturas from '../../components/GraficoTemperaturas/GraficoTemperaturas';
+import PrevisaoAnexo from '../../components/Timeline/PrevisaoAnexo';
+import { criarPublicacao } from '../../services/publicacaoService';
+import { obterPosicaoAtual } from '../../utils/geolocalizacao';
+import { descreverTempo } from '../../utils/tempo';
+import { formatarDataHora } from '../../utils/data';
+import config from '../../config/app';
+import '../../components/Timeline/Timeline.css';
+import { getPrevisoes, createPrevisao, createPrevisaoPorLocalizacao, deletePrevisao } from '../../services/previsaoService';
 import './Previsoes.css';
 
-const tempos = {
-    0: { descricao: 'Céu limpo', icone: Sun },
-    1: { descricao: 'Predominantemente limpo', icone: CloudSun },
-    2: { descricao: 'Parcialmente nublado', icone: CloudSun },
-    3: { descricao: 'Nublado', icone: Cloud },
-    45: { descricao: 'Neblina', icone: CloudFog },
-    48: { descricao: 'Neblina com geada', icone: CloudFog },
-    51: { descricao: 'Garoa fraca', icone: CloudDrizzle },
-    53: { descricao: 'Garoa moderada', icone: CloudDrizzle },
-    55: { descricao: 'Garoa forte', icone: CloudDrizzle },
-    56: { descricao: 'Garoa congelante fraca', icone: CloudDrizzle },
-    57: { descricao: 'Garoa congelante forte', icone: CloudDrizzle },
-    61: { descricao: 'Chuva fraca', icone: CloudRain },
-    63: { descricao: 'Chuva moderada', icone: CloudRain },
-    65: { descricao: 'Chuva forte', icone: CloudRain },
-    66: { descricao: 'Chuva congelante fraca', icone: CloudRain },
-    67: { descricao: 'Chuva congelante forte', icone: CloudRain },
-    71: { descricao: 'Neve fraca', icone: CloudSnow },
-    73: { descricao: 'Neve moderada', icone: CloudSnow },
-    75: { descricao: 'Neve forte', icone: CloudSnow },
-    77: { descricao: 'Grãos de neve', icone: CloudSnow },
-    80: { descricao: 'Pancadas de chuva fracas', icone: CloudRain },
-    81: { descricao: 'Pancadas de chuva moderadas', icone: CloudRain },
-    82: { descricao: 'Pancadas de chuva fortes', icone: CloudRain },
-    85: { descricao: 'Pancadas de neve fracas', icone: CloudSnow },
-    86: { descricao: 'Pancadas de neve fortes', icone: CloudSnow },
-    95: { descricao: 'Trovoada', icone: CloudLightning },
-    96: { descricao: 'Trovoada com granizo fraco', icone: CloudLightning },
-    99: { descricao: 'Trovoada com granizo forte', icone: CloudLightning },
-};
+const LIMITE_GRAFICO = 10;
+
+function CompartilharPrevisao({ previsao, onClose }) {
+    const [texto, setTexto] = useState('');
+    const [enviando, setEnviando] = useState(false);
+    const [aviso, setAviso] = useState(null);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setEnviando(true);
+        setAviso(null);
+        try {
+            await criarPublicacao({ texto: texto.trim(), previsaoId: previsao.id });
+            setAviso({ tipo: 'sucesso', texto: 'Compartilhado na timeline!' });
+            setTexto('');
+        } catch (err) {
+            setAviso({ tipo: 'erro', texto: err.response?.data?.err || 'Erro ao compartilhar' });
+        } finally {
+            setEnviando(false);
+        }
+    };
+
+    return (
+        <Modal isOpen onClose={onClose} title="Compartilhar na timeline">
+            <form className="form-grade" onSubmit={handleSubmit}>
+                <label className="form-field">
+                    <span>Mensagem (opcional)</span>
+                    <textarea
+                        rows={3}
+                        value={texto}
+                        onChange={(e) => setTexto(e.target.value)}
+                        maxLength={config.social.publicacaoTamanhoMaximo}
+                        placeholder="Comente sobre o tempo..."
+                        autoFocus
+                    />
+                </label>
+                <PrevisaoAnexo previsao={previsao} />
+                {aviso && <div className={aviso.tipo === 'erro' ? 'form-erro' : 'form-sucesso'}>{aviso.texto}</div>}
+                <div className="modal-actions">
+                    <button type="button" className="btn-secondary" onClick={onClose}>Fechar</button>
+                    <button type="submit" className="btn-primary" disabled={enviando}>
+                        <Share2 size={16} /> {enviando ? 'Compartilhando...' : 'Compartilhar'}
+                    </button>
+                </div>
+            </form>
+        </Modal>
+    );
+}
 
 function Previsoes() {
     const [previsoes, setPrevisoes] = useState([]);
@@ -41,6 +68,8 @@ function Previsoes() {
 
     const [cidade, setCidade] = useState('');
     const [buscando, setBuscando] = useState(false);
+    const [localizando, setLocalizando] = useState(false);
+    const [compartilhando, setCompartilhando] = useState(null);
 
     const fetchPrevisoes = async () => {
         setLoading(true);
@@ -77,6 +106,23 @@ function Previsoes() {
         }
     };
 
+    const handleMinhaCidade = async () => {
+        if (localizando) return;
+
+        setLocalizando(true);
+        setError(null);
+        try {
+            const posicao = await obterPosicaoAtual();
+            const novaPrevisao = await createPrevisaoPorLocalizacao(posicao);
+            setPrevisoes((atuais) => [novaPrevisao, ...atuais]);
+        } catch (err) {
+            console.error(err);
+            setError(err.response?.data?.err || err.message || 'Erro ao buscar a previsão da sua cidade');
+        } finally {
+            setLocalizando(false);
+        }
+    };
+
     const handleDelete = async (id) => {
         const confirmDelete = window.confirm('Tem certeza que deseja excluir esta previsão?');
         if (!confirmDelete) return;
@@ -108,6 +154,9 @@ function Previsoes() {
                 <button className="btn-primary" onClick={handleBuscar} disabled={buscando}>
                     <Search size={16} /> {buscando ? 'Buscando...' : 'Buscar'}
                 </button>
+                <button className="btn-secondary" onClick={handleMinhaCidade} disabled={localizando}>
+                    <LocateFixed size={16} /> {localizando ? 'Localizando...' : 'Minha cidade'}
+                </button>
             </div>
 
             {error && <div className="previsao-erro">{error}</div>}
@@ -118,10 +167,17 @@ function Previsoes() {
                 <div className="previsao-mensagem">Nenhuma previsão consultada ainda.</div>
             )}
 
+            {!loading && previsoes.length > 1 && (
+                <section className="card previsoes-grafico">
+                    <h2>Temperatura das últimas consultas</h2>
+                    <GraficoTemperaturas previsoes={previsoes.slice(0, LIMITE_GRAFICO)} />
+                </section>
+            )}
+
             {!loading && previsoes.length > 0 && (
                 <div className="previsoes-grid">
                     {previsoes.map((previsao) => {
-                        const tempo = tempos[previsao.codigoTempo] || { descricao: 'Indefinido', icone: Cloud };
+                        const tempo = descreverTempo(previsao.codigoTempo);
                         const Icone = tempo.icone;
 
                         return (
@@ -133,9 +189,14 @@ function Previsoes() {
                                             <MapPin size={12} /> {[previsao.estado, previsao.pais].filter(Boolean).join(', ')}
                                         </div>
                                     </div>
-                                    <button className="previsao-excluir" onClick={() => handleDelete(previsao.id)} title="Excluir">
-                                        <Trash2 size={16} />
-                                    </button>
+                                    <div className="acoes-linha">
+                                        <button className="previsao-compartilhar" onClick={() => setCompartilhando(previsao)} title="Compartilhar na timeline">
+                                            <Share2 size={16} />
+                                        </button>
+                                        <button className="previsao-excluir" onClick={() => handleDelete(previsao.id)} title="Excluir">
+                                            <Trash2 size={16} />
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div className="previsao-principal">
@@ -157,12 +218,16 @@ function Previsoes() {
                                 </div>
 
                                 <div className="previsao-data">
-                                    Consultado em {new Date(previsao.createdAt).toLocaleString('pt-BR')}
+                                    Consultado em {formatarDataHora(previsao.createdAt)}
                                 </div>
                             </div>
                         );
                     })}
                 </div>
+            )}
+
+            {compartilhando && (
+                <CompartilharPrevisao previsao={compartilhando} onClose={() => setCompartilhando(null)} />
             )}
         </div>
     );

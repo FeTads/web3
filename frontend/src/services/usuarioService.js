@@ -1,4 +1,5 @@
 import api from './api';
+import config from '../config/app';
 
 export const getUsuarios = async () => {
     const response = await api.get('/usuarios');
@@ -24,5 +25,21 @@ export const updateUsuario = async (id, data) => {
 
 export const deleteUsuario = async (id) => {
     const response = await api.delete(`/usuarios/${id}`);
+    return response.data;
+};
+export const redefinirSenhaUsuario = async (id, novaSenha) => {
+    const response = await api.put(`/usuarios/${id}/senha`, { novaSenha });
+    return response.data;
+};
+
+export const enviarFotoUsuario = async (id, arquivo) => {
+    const formData = new FormData();
+    formData.append('foto', arquivo);
+    const response = await api.put(`/usuarios/${id}/foto`, formData, { timeout: config.timeouts.uploadMs });
+    return response.data;
+};
+
+export const removerFotoUsuario = async (id) => {
+    const response = await api.delete(`/usuarios/${id}/foto`);
     return response.data;
 };

@@ -1,4 +1,5 @@
 const previsaoService = require('../services/previsaoService');
+const { validarCoordenadas } = require('../validators/previsaoValidator');
 
 const buscarPrevisoes = async (req, res) => {
     try {
@@ -28,6 +29,26 @@ const criarPrevisao = async (req, res) => {
     }
 };
 
+const criarPrevisaoPorLocalizacao = async (req, res) => {
+    const { latitude, longitude } = req.body;
+    const erroValidacao = validarCoordenadas({ latitude, longitude });
+    if (erroValidacao) {
+        return res.status(400).json({ err: erroValidacao });
+    }
+    try {
+        const novaPrevisao = await previsaoService.criarPrevisaoPorCoordenadas(latitude, longitude, req.usuario.id);
+        res.status(201).json(novaPrevisao);
+    } catch(err) {
+        if (err.message === 'LOCAL_NAO_ENCONTRADO') {
+            return res.status(404).json({ err: 'Não foi possível identificar a cidade dessa localização' });
+        }
+        if (err.message === 'ERRO_GEOLOCALIZACAO' || err.message === 'ERRO_OPEN_METEO') {
+            return res.status(502).json({ err: 'Erro de comunicação com o serviço de localização ou clima' });
+        }
+        res.status(500).json({ err: 'Erro interno ao criar previsão' });
+    }
+};
+
 const deletarPrevisao = async (req, res) => {
     const { id } = req.params;
     try {
@@ -44,5 +65,6 @@ const deletarPrevisao = async (req, res) => {
 module.exports = {
     buscarPrevisoes,
     criarPrevisao,
+    criarPrevisaoPorLocalizacao,
     deletarPrevisao
 };

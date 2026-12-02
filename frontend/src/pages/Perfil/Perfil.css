@@ -1,0 +1,45 @@
+.page-container.perfil {
+  max-width: 1100px;
+}
+
+.perfil-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.perfil-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.perfil-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.perfil-resumo strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.perfil-resumo span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 860px) {
+  .perfil-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,9 +1,8 @@
 import { Navigate } from 'react-router-dom';
+import { obterToken } from '../../utils/sessao';
 
 function RotaProtegida({ children }) {
-    const token = localStorage.getItem('token');
-
-    if (!token) {
+    if (!obterToken()) {
         return <Navigate to="/login" replace />;
     }
 

@@ -1,0 +1,95 @@
+.dash-grafico {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 240px;
+  padding-top: 8px;
+}
+
+.dash-barra-coluna {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  outline: none;
+}
+
+.dash-barra-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.15s ease;
+}
+
+.dash-barra-coluna:hover .dash-barra-area,
+.dash-barra-coluna:focus .dash-barra-area {
+  background: var(--hover-bg);
+}
+
+.dash-barra {
+  width: min(36px, 70%);
+  background: var(--primary-color);
+  border-radius: 4px 4px 0 0;
+}
+
+.dash-barra-valor {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.dash-barra-rotulo {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 2px 0;
+}
+
+.dash-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% - 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.dash-tooltip span {
+  color: var(--text-secondary);
+}
+
+.dash-barra-coluna:hover .dash-tooltip,
+.dash-barra-coluna:focus .dash-tooltip {
+  display: flex;
+}
+
+.dash-barra-coluna:first-child .dash-tooltip {
+  left: 0;
+  transform: none;
+}
+
+.dash-barra-coluna:last-child .dash-tooltip {
+  left: auto;
+  right: 0;
+  transform: none;
+}

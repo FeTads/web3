@@ -14,3 +14,8 @@ export const deletePrevisao = async (id) => {
     const response = await api.delete(`/previsoes/${id}`);
     return response.data;
 };
+
+export const createPrevisaoPorLocalizacao = async ({ latitude, longitude }) => {
+    const response = await api.post('/previsoes/localizacao', { latitude, longitude });
+    return response.data;
+};
